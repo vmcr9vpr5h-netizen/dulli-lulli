@@ -1,0 +1,18 @@
+{
+  "id": "/dulli-lulli/",
+  "name": "Dulli x Lulli",
+  "short_name": "Dulli x Lulli",
+  "description": "Unsere App, nur für uns zwei.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1838",
+  "theme_color": "#1e1838",
+  "icons": [
+    { "src": "symbol-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "symbol-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
