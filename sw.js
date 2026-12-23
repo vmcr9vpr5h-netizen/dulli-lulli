@@ -43,3 +43,30 @@ self.addEventListener('fetch', (e) => {
     )
   }
 })
+
+// ───────────── Mitteilungen ─────────────
+self.addEventListener('push', (e) => {
+  let m = {}
+  try { m = e.data.json() } catch { /* leere Mitteilung */ }
+  e.waitUntil(
+    self.registration.showNotification('Dulli x Lulli', {
+      body: m.text ?? 'Es gibt etwas Neues.',
+      icon: `${START}symbol-192.png`,
+      tag: m.art ?? 'neu', // eine neue Mitteilung derselben Art ersetzt die alte
+      renotify: true,
+      data: { ziel: m.ziel ?? '' },
+    }),
+  )
+})
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close()
+  const ziel = new URL(START + (e.notification.data?.ziel ?? '').replace(/^\/+/, ''), location.origin).href
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window' }).then(async (fenster) => {
+      const da = fenster.find((f) => f.url.startsWith(location.origin + START))
+      if (!da) return self.clients.openWindow(ziel)
+      await da.focus()
+      if (da.url !== ziel) await da.navigate(ziel).catch(() => {})
+    }),
+  )
+})
